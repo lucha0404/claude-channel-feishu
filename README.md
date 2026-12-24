@@ -1,10 +1,28 @@
 # Claude Channel for Feishu · 飞书和 Lark 的 Claude Code 插件
 
-[中文](#中文) · [English](#english) · [License](LICENSE)
+[试运行 · Demo](#demo) · [安装](#中文) · [English setup](#english) · [反馈 · Feedback](https://github.com/lucha0404/claude-channel-feishu/issues/new)
 
-把指定的飞书私聊或群聊接入正在运行的 Claude Code 会话。消息先写入本地，助手完成任务并回复后才确认。重启后会重新投递未确认的消息。
+把指定的飞书私聊或群聊接入正在运行的 Claude Code 会话。假如助手收到任务后意外退出，重启时插件会补送未确认的消息。回复成功并确认完成后，同一条消息再次到达也会被忽略。
 
-Connect selected Feishu or Lark chats to a running Claude Code session. Messages are stored locally before delivery. Unacknowledged messages can be delivered again after a restart.
+Connect a Feishu or Lark chat to a running Claude Code session. If the session exits before acknowledging a task, the plugin can deliver it again on restart. Once acknowledged, the same message ID is ignored.
+
+## Demo
+
+只需 [Bun](https://bun.sh/) 和 Git。这个[本地演示](examples/restart.ts)使用模拟消息和临时数据库，无需飞书或 Claude 账号。第一次收到消息后退出，第二次启动时补送并确认，第三次再收到同一条消息时跳过。
+
+Run the [local demo](examples/restart.ts) with Git and Bun. It uses a simulated message and a temporary database. No Feishu or Claude account is required.
+
+```sh
+git clone https://github.com/lucha0404/claude-channel-feishu.git
+cd claude-channel-feishu
+bun run examples/restart.ts
+```
+
+```text
+First session: 1 notification(s), pending
+Restart and acknowledge: 1 notification(s), delivered
+Restart again: 0 notification(s), delivered
+```
 
 ## 中文
 
@@ -12,11 +30,9 @@ Connect selected Feishu or Lark chats to a running Claude Code session. Messages
 
 准备 Git、[Bun](https://bun.sh/)、[Node.js](https://nodejs.org/) 和已登录的 [Claude Code](https://code.claude.com/docs/en/channels)。本项目使用 Claude Code 的实验性 Channels 功能，需要交互式终端。团队或企业账号需由管理员启用 Channels。
 
-先下载并安装依赖。安装会下载飞书官方命令行程序 `lark-cli`，无需全局安装。测试不需要飞书账号。
+在上面下载的目录中安装依赖。安装会下载飞书官方命令行程序 `lark-cli`，无需全局安装。测试不需要飞书账号。
 
 ```sh
-git clone https://github.com/lucha0404/claude-channel-feishu.git
-cd claude-channel-feishu
 bun install --frozen-lockfile
 bun test
 claude plugin marketplace add ./
@@ -75,7 +91,7 @@ claude --dangerously-load-development-channels plugin:feishu@claude-channel-feis
 
 ## English
 
-1. Install Git, [Bun](https://bun.sh/), [Node.js](https://nodejs.org/) and sign in to [Claude Code](https://code.claude.com/docs/en/channels). Channels are in research preview. Use an interactive terminal. Team and Enterprise users need their administrator to enable Channels. Run the commands in [step 1](#1-安装). The tests need no Feishu account.
+1. Install Git, [Bun](https://bun.sh/), [Node.js](https://nodejs.org/) and sign in to [Claude Code](https://code.claude.com/docs/en/channels). Channels are in research preview. Use an interactive terminal. Team and Enterprise users need their administrator to enable Channels. Clone the repository as shown in the [demo](#demo), then run the commands in [step 1](#1-安装). The tests need no Feishu account.
 2. Create a custom app in [Feishu](https://open.feishu.cn/) or [Lark](https://open.larksuite.com/). Enable its bot, subscribe to `im.message.receive_v1` over a long-lived connection, publish the app and grant yourself access. For direct messages, allow `im:message.p2p_msg:readonly`, `im:message:send_as_bot` and `im:resource`. For groups, enable bot mentions and access to the relevant chat history.
 3. Run the commands for your shell in [step 2](#2-配置机器人). Use the native executable in the original checkout because the plugin installer can omit binaries. Choose your existing app in the configuration wizard. If you have a profile, skip initialization and use your profile name throughout. Send the bot a direct message during the 60-second listener and copy the `chat_id` and `sender_id`.
 4. In the same terminal, change to the project you want to work on. Replace `oc_EXAMPLE` and `ou_EXAMPLE` with those IDs in [step 3](#3-启动并试用). Confirm the [development channel](https://code.claude.com/docs/en/channels-reference) prompt. Send “Reply only with pong” to the bot. You should see a message in Claude Code, a `reply` tool call and then an `ack` once the reply succeeds. Close the session and its dedicated terminal to stop.
