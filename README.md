@@ -19,7 +19,7 @@ git clone https://github.com/lucha0404/claude-channel-feishu.git
 cd claude-channel-feishu
 bun install --frozen-lockfile
 bun test
-claude plugin marketplace add .
+claude plugin marketplace add ./
 claude plugin install feishu@claude-channel-feishu --scope user
 ```
 
