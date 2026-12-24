@@ -1,0 +1,17 @@
+{
+  "name": "feishu",
+  "description": "Connect selected Feishu and Lark chats to Claude Code with durable delivery and explicit acknowledgments.",
+  "version": "0.1.0",
+  "repository": "https://github.com/lucha0404/claude-channel-feishu",
+  "license": "Apache-2.0",
+  "keywords": [
+    "feishu",
+    "lark",
+    "messaging",
+    "channel",
+    "mcp"
+  ],
+  "author": {
+    "name": "lucha0404"
+  }
+}

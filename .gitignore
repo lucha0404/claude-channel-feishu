@@ -1,0 +1,8 @@
+node_modules/
+*.tmp
+.env
+.env.*
+*.sqlite*
+inbox/
+.claude/
+*.log

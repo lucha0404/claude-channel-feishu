@@ -1,0 +1,15 @@
+Claude Channel for Feishu
+Copyright 2026 lucha0404
+
+The channel server and plugin configuration adapt the Telegram channel in
+Anthropic's Claude Code plugins. The upstream copyright notice and Apache
+License 2.0 are retained in LICENSE. See
+https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/telegram
+
+Changes include Feishu and Lark transport through lark-cli, explicit chat
+and sender allowlists, local delivery state, application acknowledgments,
+retries and history recovery. This is an independent community project.
+
+The dependencies are installed separately and retain their own licenses:
+@larksuite/cli (MIT, Copyright 2026 Lark Technologies Pte. Ltd.)
+@modelcontextprotocol/sdk (MIT, Copyright 2024 Anthropic, PBC)
