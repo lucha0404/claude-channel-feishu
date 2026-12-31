@@ -20,4 +20,4 @@ The tests need no Feishu or Claude account. The local demo in `examples/restart.
 
 - Keep the change small and focused.
 - Add or update tests for behavior changes.
-- If you used an AI coding assistant, say so in the PR description and make sure you ran the tests yourself.
+- Make sure you ran the tests yourself and can explain the change.
