@@ -17,7 +17,7 @@ Run the [local demo](examples/restart.ts) with Git and Bun. It uses a simulated 
 ```sh
 git clone https://github.com/lucha0404/claude-channel-feishu.git
 cd claude-channel-feishu
-bun run examples/restart.ts
+bun run demo
 ```
 
 ```text
