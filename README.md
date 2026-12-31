@@ -1,10 +1,12 @@
-# Claude Channel for Feishu · 飞书和 Lark 的 Claude Code 插件
+# Claude Channel for Feishu
+
+[![test](https://github.com/lucha0404/claude-channel-feishu/actions/workflows/test.yml/badge.svg)](https://github.com/lucha0404/claude-channel-feishu/actions/workflows/test.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
+**Connect a Feishu or Lark chat to a running Claude Code session, with durable redelivery.** If the session exits before acknowledging a task, the plugin delivers it again on restart; once acknowledged, the same message is ignored. Maintained by [Cha Lu](https://github.com/lucha0404) in Montreal.
+
+飞书和 Lark 的 Claude Code 插件：把指定的飞书私聊或群聊接入正在运行的 Claude Code 会话，未确认的消息在重启后补送。
 
 [试运行 · Demo](#demo) · [安装](#中文) · [English setup](#english) · [反馈 · Feedback](https://github.com/lucha0404/claude-channel-feishu/issues/new)
-
-把指定的飞书私聊或群聊接入正在运行的 Claude Code 会话。假如助手收到任务后意外退出，重启时插件会补送未确认的消息。回复成功并确认完成后，同一条消息再次到达也会被忽略。
-
-Connect a Feishu or Lark chat to a running Claude Code session. If the session exits before acknowledging a task, the plugin can deliver it again on restart. Once acknowledged, the same message ID is ignored.
 
 ## Demo
 
@@ -106,3 +108,5 @@ claude --dangerously-load-development-channels plugin:feishu@claude-channel-feis
 - Recovery starts from first activation and depends on the bot’s history access. A restart can repeat unacknowledged work. Check prior results before repeating an external action. Replies support text, Markdown and attachments via absolute paths.
 
 [Apache-2.0](LICENSE) · [Attribution](NOTICE) · [Lark CLI](https://github.com/larksuite/cli)
+
+[Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
